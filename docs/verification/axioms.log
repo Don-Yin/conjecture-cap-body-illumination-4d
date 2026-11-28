@@ -1,0 +1,3 @@
+'CapBody.redundant_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.ten_from_analytic_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.ten_from_miss_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

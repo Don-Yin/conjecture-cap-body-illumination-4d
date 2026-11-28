@@ -1,0 +1,8 @@
+.lake/
+target/
+/docs/video/
+__pycache__/
+*.pyc
+.DS_Store
+/generated/
+/scripts/pyrightconfig.json

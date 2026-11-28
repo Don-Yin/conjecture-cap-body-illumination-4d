@@ -1,0 +1,187 @@
+{
+  "quadrature_precision_bits": 144,
+  "independently_enclosed_rows": {
+    "paperRows": 50,
+    "gaugeRows": 73
+  },
+  "scale": 100000000,
+  "arb_precision_bits_checked": [
+    128,
+    256
+  ],
+  "baseline_active_bin": 17,
+  "baseline_miss_optimum": "11194214/1654995",
+  "baseline_miss_decimal": 6.763895963431914,
+  "baseline_primal_counts": {
+    "17": "5000000/330999"
+  },
+  "sorted_cases": [
+    {
+      "fifth_bin": "at_most_45_degrees_or_fewer_than_five_caps",
+      "objective": 6.763895963431914,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 20,
+      "objective": 6.641787161264565,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 21,
+      "objective": 6.549121678612503,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 22,
+      "objective": 6.430500726855247,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 23,
+      "objective": 6.286048428965707,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 24,
+      "objective": 6.102296491529647,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 25,
+      "objective": 5.863489357101853,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 26,
+      "objective": 5.579966022177735,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 27,
+      "objective": 5.287210755243743,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 28,
+      "objective": 5.002106602122384,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 29,
+      "objective": 4.737578417600349,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 30,
+      "objective": 4.50820281270378,
+      "status": "optimal"
+    },
+    {
+      "fifth_bin": 31,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 32,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 33,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 34,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 35,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 36,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 37,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 38,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 39,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 40,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 41,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 42,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 43,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 44,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 45,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 46,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 47,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 48,
+      "objective": null,
+      "status": "infeasible"
+    },
+    {
+      "fifth_bin": 49,
+      "objective": null,
+      "status": "infeasible"
+    }
+  ],
+  "continuum_radius_relaxation_witness": {
+    "caps": 11,
+    "each_radius": "pi/4",
+    "total_area": "[0.999295625989151306542278602902342017620943896854979063775659215352135226024 +/- 6.10e-76]",
+    "expected_missed_if_only_radii_constrained": "[6.00352187005424346728860698548828991189528051572510468112170392323932386988 +/- 3.05e-75]"
+  },
+  "packing_bins": 73,
+  "packing_weight_tangent": "2/3",
+  "dual_area": "24/5",
+  "dual_gauge": "59/50",
+  "packing_miss_upper_bound": "299/50",
+  "minimum_integer_column_slack": 11030
+}

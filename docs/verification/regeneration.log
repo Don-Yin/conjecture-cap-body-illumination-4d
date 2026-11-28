@@ -1,0 +1,5 @@
+1ea6fe1e0a2916a005d9458150a93242f61fc8bdab496fff73a6428fe7d841dd  certificates/coefficients.csv
+e424680b0b64043bf0ea87be9aa6f41ea68ec6100899acfd018151c43fd2d768  certificates/summary.json
+bb0e9dcb66fd5fc63edf4b6615c6afc98edf934e8dd57a70d57ed8ca642ce411  lean/CapBody/Numbers.lean
+All three regenerated files match byte for byte.
+{"arb_precision_bits_checked":[128,256],"quadrature_precision_bits":144,"independently_enclosed_rows":{"paperRows":50,"gaugeRows":73},"packing_miss_upper_bound":"299/50"}
