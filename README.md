@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/figures/logo/banner.png" alt="" width="100%"></p>
 
-# Ten illumination directions suffice for four-dimensional cap bodies
+# illumination of 4d cap bodies
 
 The computer-assisted proof lowers the illumination bound for four-dimensional cap bodies with finitely many tips from [eleven](https://arxiv.org/html/2510.25968v3#Thmtheorem1) to **ten**, without assuming symmetry.
 
