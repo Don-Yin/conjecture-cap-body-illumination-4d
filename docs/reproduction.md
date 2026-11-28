@@ -19,18 +19,18 @@ The script uses Arb intervals at 128 and 256 bits. It checks both ends of each o
 
 [Checker output](verification/frame-mixture.log). No sampling, optimizer or quadrature is involved. The three hand inequalities in the proof give the same sign without software.
 
-## Build the Lean table proof
+## Build the Lean proof
 
 Install [elan](https://github.com/leanprover/elan) and make `lake` available. [`lean-toolchain`](../lean/lean-toolchain) selects Lean 4.33.1; [`lake-manifest.json`](../lean/lake-manifest.json) pins Mathlib and its dependencies. The first setup needs a network connection for the pinned tools and Mathlib cache.
 
 ```sh
 (cd lean && lake exe cache get && LEAN_NUM_THREADS=1 lake build)
-(cd lean && LEAN_NUM_THREADS=1 lake env lean CapBody/Audit.lean)
+(cd lean && LEAN_NUM_THREADS=1 lake env lean CapBody/Audit.lean && LEAN_NUM_THREADS=1 lake env lean CapBody/TenDirections.lean)
 ```
 
-The [build receipt](verification/lean-build.log) uses cached dependencies and fresh project targets; the [axiom report](verification/axioms.log) contains the output of the second command. `CapBody.all_coefficients` proves all 219 directed comparisons. `CapBody.ten_from_spherical_laws` applies them and retains exactly two analytic arguments: `PolarLaw uniformSphere` and `LensIntegralLaw uniformSphere`. The report lists propositional extensionality (`propext`), classical choice (`Classical.choice`) and quotient soundness (`Quot.sound`); it does not prove the hypotheses of an implication.
+The [build receipt](verification/lean-build.log) uses cached dependencies and fresh project targets: it compiles all 35 `CapBody` modules. The [axiom report](verification/axioms.log) contains the output of the second line: eight declarations from `Audit.lean`, then three from `TenDirections.lean`. `CapBody.all_coefficients` proves all 219 directed comparisons. `CapBody.uniform_polar_law` and `CapBody.uniform_lens_integral_law` prove the two spherical integration laws that v1.1.0 assumed. `CapBody.ten_directions : TenDirectionTarget` applies them and has no hypotheses; the earlier `CapBody.ten_from_spherical_laws` still takes the two laws as arguments. For each declaration the report lists propositional extensionality (`propext`), classical choice (`Classical.choice`) and quotient soundness (`Quot.sound`). An axiom list does not show whether a theorem has hypotheses. Read that from the statement in [`TenDirections.lean`](../lean/CapBody/TenDirections.lean) and from the target in [`Targets.lean`](../lean/CapBody/Targets.lean), which is unchanged since v1.0.0.
 
-To [replay the compiled declarations](verification/kernel-replay.log) from every `CapBody` module against its imports, run `(cd lean && LEAN_NUM_THREADS=1 lake env leanchecker -v CapBody)`. This uses Lean's kernel; it is not a second prover.
+To [replay the compiled declarations](verification/kernel-replay.log) from every `CapBody` module against its imports, run `(cd lean && LEAN_NUM_THREADS=1 lake env leanchecker -v CapBody)`. The receipt lists all 35 modules. This uses Lean's kernel; it is not a second prover.
 
 ## Regenerate the table
 

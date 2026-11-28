@@ -6,3 +6,6 @@
 'CapBody.Cert.weight_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapBody.all_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapBody.ten_from_spherical_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.uniform_polar_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.uniform_lens_integral_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.ten_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
