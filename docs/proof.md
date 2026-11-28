@@ -1,4 +1,6 @@
-# Why five initial directions and at most five more suffice
+# The table proof: five initial directions and at most five more
+
+This is the route formalized in Lean. The [hand proof](frame-mixture.md) chooses between two frames instead and uses no table.
 
 The target is a **convex union** of the closed unit ball in $\mathbb R^4$ and finitely many spikes $\operatorname{conv}(B\cup\{p\})$, with $\|p\|>1$. It is not the convex hull of an arbitrary list of apices. A unit vector illuminates a boundary point if its ray from that point enters the **interior** of the body. The ten directions may repeat. There is no symmetry assumption and no matching lower bound here.
 
@@ -18,6 +20,8 @@ For a spike with apex $p$, write $x=p/\|p\|$ and $r=\arccos(1/\|p\|)$. Its open 
 Why can we nevertheless impose disjointness? If a supporting plane lies strictly above the unit ball, its face consists only of listed apices: any convex combination involving the ball with positive weight has smaller support value. A convex face contained in a finite set cannot contain two distinct apices. Thus on the connected cone of normals seeing any given apex there is a unique maximizing apex, locally constant and hence constant. Separation shows that the winning spike contains the given spike. Keeping just the winners preserves the body and makes the open base caps pairwise disjoint. The segment joining two retained apices must meet the **closed** ball; otherwise strict separation from the ball produces a normal seeing both. This gives $\langle x_i,x_j\rangle\le\cos(r_i+r_j)$, allowing equality.
 
 For a unit direction $v$, the ray from $p$ enters the open ball precisely when $\langle p,v\rangle<-\sqrt{\|p\|^2-1}$. This follows by minimizing $\|p+tv\|^2$ over $t\ge0$. Equivalently $v$ belongs to the **open** cap of radius $\pi/2-r$ about $-x$. A tangent ray does not count as this hit. Applying the simplex covering bound to the negative of each unit sphere point supplies a strictly inward direction at that point. These two tests suffice for the entire boundary: a boundary point in the ball is on its sphere, and a point of a spike has the form $a p+(1-a)y$ with $y\in B$. If $a>0$ and $p+t v$ is interior, moving the point by $a t v$ gives a convex combination with positive weight on that interior point, hence an interior point. The case $a=0$ reduces to the ball.
+
+At a retained apex, a ray tangent to the ball cannot slip into the body through a neighboring spike: [`illuminates_iff_apexHit`](../lean/CapBody/Tangent.lean) proves that a unit ray illuminates this apex **if and only if** it strictly hits the ball. The disjoint-open-cap hypothesis matters; it need not hold for redundant generators.
 
 ## One random orientation, two packing budgets
 
@@ -48,16 +52,23 @@ $$\mathbb E[\text{number missed}]\le (240+59)/50=299/50<6.$$
 
 If every orientation missed at least six, the expectation would be at least six. Hence one orientation misses at most five. Add the inward radial unit direction at each of its missed apices, and use the frontier argument above. This constructs at most ten directions, not necessarily ten distinct ones.
 
-The original [Lean interface](../lean/CapBody/Audit.lean), `ten_from_analytic_inputs`, still takes `PolarLaw uniformSphere`, `LensIntegralLaw uniformSphere` and `CoefficientBounds`. The last premise contains 219 directed comparisons with real formulas. The smaller interface `ten_from_miss_weight` has the same `TenDirectionTarget` and the same two geometric inputs, but asks for just the 73 miss upper bounds and 73 packing lower bounds (`MissWeightBounds`).
+## What Lean checks
 
-The removed premise is a theorem, not a change to the table. Write $k=l/\pi$ and $a=A/10^8$ for a row's rational radius fraction and claimed area. The area comparison is equivalent to $\sin(2k\pi)\le 2\pi(k-a)$. [`area_column`](../lean/CapBody/AreaCertificate.lean) brackets $\pi$ by proven rational bounds, divides the argument by $3^{15}$, starts from $u-u^3/6\le\sin u\le u$, and restores the angle with $\sin(3u)=3\sin u-4\sin^3 u$. Exact rational arithmetic with outward rounding encloses every step. Lean's kernel checks all 73 final comparisons; the proof uses neither the spherical laws nor Arb. The two numerical premise groups are equivalent in Lean because of this theorem:
+The table is unchanged. The [kernel proof](../lean/CapBody/Audit.lean) now compares all three columns to the **real** formulas, not just to each other:
+
+| Column | Certificate for every row |
+| --- | --- |
+| Area, lower | [Rational intervals](../lean/CapBody/AngleBounds.lean) bound $\pi$ and sine. Divide an angle by $3^{16}$, use $u-u^3/6\le\sin u\le u$, then apply the triple-angle identity with outward rounding. [`area_column`](../lean/CapBody/MissCertificate.lean) compares the resulting cap area to the row. |
+| Miss probability, upper | [`miss_column`](../lean/CapBody/MissCertificate.lean) checks the clipped angle, both lens branches as needed, and the exact endpoint $u=\pi/2$. |
+| Packing weight, lower | [`weight_column`](../lean/CapBody/WeightCertificate.lean) bounds a signed integral at a rational trial angle. The integrand is nonnegative up to $\arccos b$ and nonpositive afterwards, so the trial value cannot exceed the true maximum. The checker verifies the trial; it needs no accuracy assumption on how the angle was chosen. |
+
+These give 219 bounds without numerical hypotheses, including the 146 comparisons still explicit in v1.0.0. The final theorem uses that certificate directly:
 
 ```lean
-coefficientBounds_iff_missWeightBounds : CoefficientBounds ↔ MissWeightBounds
-ten_from_analytic_inputs : PolarLaw uniformSphere → LensIntegralLaw uniformSphere →
-  CoefficientBounds → TenDirectionTarget
-ten_from_miss_weight : PolarLaw uniformSphere → LensIntegralLaw uniformSphere →
-  MissWeightBounds → TenDirectionTarget
+all_coefficients : CoefficientBounds
+ten_from_spherical_laws : PolarLaw uniformSphere → LensIntegralLaw uniformSphere → TenDirectionTarget
 ```
 
-[Arb replay](reproduction.md) checks all three columns independently. The miss and packing comparisons remain external inputs to the smaller interface, as do the two geometric reductions to integrals. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for both versions of the theorem. This audit of an implication does not discharge its inputs. The conclusion concerns finite apex lists and does not assert sharpness or priority.
+The earlier interfaces `ten_from_analytic_inputs` and `ten_from_miss_weight` still take numerical arguments. Neither those arguments nor the separate [Arb replay](reproduction.md#regenerate-the-table) are inputs to `ten_from_spherical_laws`. The [axiom report](verification/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound`; the two spherical integration laws remain hypotheses of the implication, not entries in the axiom list.
+
+**Why not nine?** [A limit of these two budgets](../lean/CapBody/NineObstruction.lean) is already visible at ten formal radii of $\pi/4$: both scalar budgets admit them, but the union bound makes the expected number of initial lights plus misses greater than ten for any positive number of initial lights. They are not a packing: $S^3$ admits at most eight centers with pairwise nonpositive inner products. This is an obstruction to a relaxation, not an example requiring ten directions.

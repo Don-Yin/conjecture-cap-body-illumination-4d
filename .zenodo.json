@@ -1,6 +1,6 @@
 {
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "apache-2.0",
   "title": "A ten-direction illumination bound for four-dimensional cap bodies",
   "creators": [
@@ -8,7 +8,7 @@
       "name": "Don"
     }
   ],
-  "description": "Every cap body in four dimensions with finitely many apices admits ten illumination directions. A packing estimate strengthens the random simplex argument of Arman, Kaire and Prymak, whose stated bound is eleven. Lean checks the reduction and integer certificate subject to two spherical integration formulas and 146 directed real inequalities. Interval arithmetic checks the inequalities outside Lean.",
+  "description": "At most ten directions illuminate any four-dimensional cap body with finitely many apices, without a symmetry assumption. A hand proof chooses between a regular simplex and the signed coordinate axes; three inequalities replace the coefficient table. Separately, Lean checks all 219 real bounds in the 73-row table proof. Its final theorem assumes two spherical integration laws and no numerical inequalities. Both routes build on the random illumination argument of Arman, Kaire and Prymak, whose stated bound is eleven.",
   "keywords": [
     "Lean 4",
     "formal verification",
@@ -17,6 +17,21 @@
     "spherical cap packing"
   ],
   "related_identifiers": [
+    {
+      "relation": "isIdenticalTo",
+      "identifier": "https://github.com/Don-Yin/conjecture-cap-body-illumination-4d/releases/tag/v1.1.0",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://arxiv.org/abs/0708.3947v2",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.1007/BF03187604",
+      "scheme": "doi"
+    },
     {
       "relation": "references",
       "identifier": "https://arxiv.org/abs/2510.25968v3",

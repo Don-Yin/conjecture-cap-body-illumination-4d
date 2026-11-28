@@ -1,31 +1,50 @@
-# Check the cap-body certificate
+# Reproduce the two proofs
 
-The Lean proof is self-contained apart from its pinned Lean and Mathlib dependencies. Install `elan` if necessary. From the repository root:
+Run these commands from the repository root. The [hand proof](frame-mixture.md) requires neither Lean nor a coefficient file. The [Lean proof](proof.md) uses the table but not the hand proof or its checker.
+
+## Cross-check the hand proof
+
+With Python 3.12 and `python-flint` (tested: 0.9.0), run:
 
 ```sh
-cd lean
-lake exe cache get
-LEAN_NUM_THREADS=1 lake build
-lake env lean CapBody/Audit.lean
+python -m pip install python-flint==0.9.0
+python scripts/check-frame-mixture.py
 ```
 
-On macOS, a fresh package can reuse the dependency snapshot instead of fetching the Mathlib cache. Set `SNAP` to the absolute path to `shared/lean-v4.33.1`, then run `mkdir -p .lake && cp -cR "$SNAP/packages" .lake/packages` from `lean/` in place of `lake exe cache get`. No project objects are needed. [Build receipt](verification/lean-build.log) · [Axiom report](verification/axioms.log).
+The script uses Arb intervals at 128 and 256 bits. It checks both ends of each of the eight pieces, including both one-sided values at jumps and the limit at infinity. Only the last piece has an interior maximum to test. It rounds the upper bound for each maximum of $10^6 D$ upwards:
 
-`CapBody.ten_from_analytic_inputs` prints only `propext`, `Classical.choice` and `Quot.sound`: propositional extensionality, classical choice and quotient soundness. This is an axiom audit of a conditional theorem. It does **not** discharge the three explicit arguments `PolarLaw uniformSphere`, `LensIntegralLaw uniformSphere` and `CoefficientBounds`.
+```text
+0, -30505, -165829, -143783, -86072, -1917, -663, -433
+```
 
-## Replay the calculation
+[Checker output](verification/frame-mixture.log). No sampling, optimizer or quadrature is involved. The three hand inequalities in the proof give the same sign without software.
 
-Use Python 3.12 with `python-flint` and SciPy; the tested versions are listed in `scripts/requirements.txt`. An isolated environment can install them with `python -m pip install -r scripts/requirements.txt`. From the repository root:
+## Build the Lean table proof
+
+Install [elan](https://github.com/leanprover/elan) and make `lake` available. [`lean-toolchain`](../lean/lean-toolchain) selects Lean 4.33.1; [`lake-manifest.json`](../lean/lake-manifest.json) pins Mathlib and its dependencies. The first setup needs a network connection for the pinned tools and Mathlib cache.
 
 ```sh
+(cd lean && lake exe cache get && LEAN_NUM_THREADS=1 lake build)
+(cd lean && LEAN_NUM_THREADS=1 lake env lean CapBody/Audit.lean)
+```
+
+The [build receipt](verification/lean-build.log) uses cached dependencies and fresh project targets; the [axiom report](verification/axioms.log) contains the output of the second command. `CapBody.all_coefficients` proves all 219 directed comparisons. `CapBody.ten_from_spherical_laws` applies them and retains exactly two analytic arguments: `PolarLaw uniformSphere` and `LensIntegralLaw uniformSphere`. The report lists propositional extensionality (`propext`), classical choice (`Classical.choice`) and quotient soundness (`Quot.sound`); it does not prove the hypotheses of an implication.
+
+To [replay the compiled declarations](verification/kernel-replay.log) from every `CapBody` module against its imports, run `(cd lean && LEAN_NUM_THREADS=1 lake env leanchecker -v CapBody)`. This uses Lean's kernel; it is not a second prover.
+
+## Regenerate the table
+
+This optional cross-check uses Python 3.12, `python-flint` and SciPy. Install the [tested versions](../scripts/requirements.txt) in a Python environment of your choice:
+
+```sh
+python -m pip install -r scripts/requirements.txt
 out=$(mktemp -d)
 python scripts/regenerate.py "$out"
 cmp "$out/coefficients.csv" certificates/coefficients.csv
 cmp "$out/Numbers.lean" lean/CapBody/Numbers.lean
+python scripts/test_certificate.py
 ```
 
-The program computes the coefficient tables at 128 and 256 bits using Arb ball arithmetic. They must agree as integer tables. Another implementation checks the actual Lean literals with complex interval quadrature at 144 bits, independently of the generating closed forms. It checks 50 comparison intervals and all 73 intervals used in the final bound. The endpoint integral statements themselves remain analytic inputs to the Lean theorem.
+Arb computes the table at 128 and 256 bits; the rounded integers must agree. A separate implementation integrates the literal Lean rows at 144 bits, independently of the generating closed forms. It checks 50 baseline intervals and the 73 intervals used for ten directions. The test also lowers a miss bound and introduces a gap in separate in-memory copies of the final table; the checker must reject both. Lean does not use this external arithmetic.
 
-`coefficients.csv` stores the mesh and three scaled, directed bounds. `summary.json` also contains the old relaxation and the floating-point diagnostics for its 31 branches. In the documented environment the full summary JSON also reproduced byte for byte; the final certificate comparison does not depend on obtaining identical floating-point diagnostics on every platform. [Local replay receipt](verification/regeneration.log).
-
-The repository does not distribute Lean build products, package caches, binaries or profiler output. There are no large SAT proof files or external data downloads to reconstruct here.
+The [regeneration receipt](verification/regeneration.log) records byte-for-byte equality of the CSV, the Lean literals and `summary.json` in the tested environment. The summary also has floating-point diagnostics of 31 optimization branches; their bytes can depend on the platform. They do not certify the bound. No project binaries or dependency caches are distributed.

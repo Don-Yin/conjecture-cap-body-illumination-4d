@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 type: software
-version: '1.0.0'
+version: '1.1.0'
+doi: 10.5281/zenodo.24632574
 title: "A ten-direction illumination bound for four-dimensional cap bodies"
 license: Apache-2.0
 message: >-
@@ -9,7 +10,7 @@ message: >-
   generated certificate tables and summary. Third-party terms are unchanged. See LICENSE.
 authors:
   - family-names: Don
-abstract: "Every cap body in four dimensions with finitely many apices admits ten illumination directions. A packing estimate strengthens the random simplex argument of Arman, Kaire and Prymak, whose stated bound is eleven. Lean checks the reduction and integer certificate subject to two spherical integration formulas and 146 directed real inequalities. Interval arithmetic checks the inequalities outside Lean."
+abstract: "At most ten directions illuminate any four-dimensional cap body with finitely many apices, without a symmetry assumption. A hand proof chooses between a regular simplex and the signed coordinate axes; three inequalities replace the coefficient table. Separately, Lean checks all 219 real bounds in the 73-row table proof. Its final theorem assumes two spherical integration laws and no numerical inequalities. Both routes build on the random illumination argument of Arman, Kaire and Prymak, whose stated bound is eleven."
 keywords:
   - "Lean 4"
   - "formal verification"
