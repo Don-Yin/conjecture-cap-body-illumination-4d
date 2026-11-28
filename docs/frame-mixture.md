@@ -6,7 +6,7 @@ This is a hand proof for the same convex union of a ball and finitely many spike
 
 ## What one missed tip costs
 
-Discard spikes contained in other spikes. For each remaining tip $p$, its open base cap has center $p/\|p\|$ and radius $r=\arccos(1/\|p\|)$. The [separation argument](proof.md#from-the-boundary-to-finitely-many-strict-tests) gives disjoint open caps, so their normalized areas $A(r)$ on $S^3$ sum to at most one. A ray from $p$ enters the open ball if its direction lies in the **open** cap of radius $\pi/2-r$ about $-p/\|p\|$. Both sets of initial directions span all of space by positive combinations, so they give an inward ray at every point of the unit sphere. Hitting each tip then lights the whole boundary by convexity. Tangency alone is not a hit.
+Discard spikes contained in other spikes. For each remaining tip $p$, its open base cap has center $p/\lVert p\rVert$ and radius $r=\arccos(1/\lVert p\rVert)$. The [separation argument](proof.md#from-the-boundary-to-finitely-many-strict-tests) gives disjoint open caps, so their normalized areas $A(r)$ on $S^3$ sum to at most one. A ray from $p$ enters the open ball if its direction lies in the **open** cap of radius $\pi/2-r$ about $-p/\lVert p\rVert$. Both sets of initial directions span all of space by positive combinations, so they give an inward ray at every point of the unit sphere. Hitting each tip then lights the whole boundary by convexity. Tangency alone is not a hit.
 
 Set $\tau=\tfrac12\arccos(1/8)$. We show that at most nine radii are at least $\tau$, and that for each tip
 
@@ -44,14 +44,13 @@ A fixed tip sees a uniform target on $S^3$ in the rotated coordinates. For each 
 | Regular simplex | 5 | 10 | $\sqrt{5/3}$ | $5/2$ | $\sin r<1/4$ |
 | Signed axes | 8 | 24 | $1$ | $7/5$ | $\sin r<1/2$ |
 
-The projection of $S^3$ onto the plane of two cap centers is uniform on the unit disk ([derivation](proof.md#where-the-spherical-formulas-come-from)). For $a=\tan y$ this gives
+The projection of $S^3$ onto the plane of two cap centers is uniform on the unit disk ([derivation](proof.md#where-the-spherical-formulas-come-from)). Set $a=\tan y$. The cap area satisfies $\pi A(y)=\arctan a-a/(1+a^2)$. The lens has zero area when $a\le b$. When $a>b$,
 
 $$
-\pi A(y)=\arctan a-\frac{a}{1+a^2},\qquad
-\pi H(y,\beta)=\begin{cases}0,&a\le b,\\ \arctan a-\arctan b-\dfrac{a-b}{1+a^2},&a>b.\end{cases}
+\pi H(y,\beta)=\arctan a-\arctan b-\frac{a-b}{1+a^2}.
 $$
 
-Indeed, for $y>\beta$ the lens cuts an arc of width $2(\arccos(\cos y/\rho)-\beta)$ on each disk circle $\cos y/\cos\beta\le\rho\le1$; integrate against $\rho\,d\rho/\pi$. Null cap boundaries do not alter the probabilities.
+Indeed, for $y>\beta$ the lens cuts an arc of width $2(\arccos(\cos y/\rho)-\beta)$ on each disk circle $\cos y/\cos\beta\le\rho\le1$; integrate that width with weight $\rho/\pi$ in $\rho$. Null cap boundaries do not alter the probabilities.
 
 ## Three inequalities check (1) by hand
 

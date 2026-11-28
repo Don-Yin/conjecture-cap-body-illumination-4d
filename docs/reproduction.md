@@ -37,12 +37,15 @@ To [replay the compiled declarations](verification/kernel-replay.log) from every
 This optional cross-check uses Python 3.12, `python-flint` and SciPy. Install the [tested versions](../scripts/requirements.txt) in a Python environment of your choice:
 
 ```sh
-python -m pip install -r scripts/requirements.txt
-out=$(mktemp -d)
-python scripts/regenerate.py "$out"
-cmp "$out/coefficients.csv" certificates/coefficients.csv
-cmp "$out/Numbers.lean" lean/CapBody/Numbers.lean
-python scripts/test_certificate.py
+(
+  set -e
+  python -m pip install -r scripts/requirements.txt
+  out=$(mktemp -d)
+  python scripts/regenerate.py "$out"
+  cmp "$out/coefficients.csv" certificates/coefficients.csv
+  cmp "$out/Numbers.lean" lean/CapBody/Numbers.lean
+  python scripts/test_certificate.py
+)
 ```
 
 Arb computes the table at 128 and 256 bits; the rounded integers must agree. A separate implementation integrates the literal Lean rows at 144 bits, independently of the generating closed forms. It checks 50 baseline intervals and the 73 intervals used for ten directions. The test also lowers a miss bound and introduces a gap in separate in-memory copies of the final table; the checker must reject both. Lean does not use this external arithmetic.
