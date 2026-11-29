@@ -1,6 +1,6 @@
 # Ten directions without the coefficient table
 
-Choose **one** set of lights: the five vertices of a regular unit simplex with probability $5/6$, or the eight signed coordinate vectors with probability $1/6$. Rotate the chosen set uniformly and add one inward radial direction per missed tip. The point of the choice is to average the **number of initial lights as well as the number of misses**, not to use both sets at once.
+Choose **one** set of lights: the five unit vertex vectors of a regular simplex centered at the origin (each distinct pair has inner product $-1/4$) with probability $5/6$, or the eight signed coordinate vectors with probability $1/6$. Rotate the chosen set uniformly and add one inward radial direction per missed tip. The point of the choice is to average the **number of initial lights as well as the number of misses**, not to use both sets at once.
 
 This is a hand proof for the same convex union of a ball and finitely many spikes as the [table proof](proof.md). It uses the rotation, spherical cap intersections and patching argument of [Arman, Kaire and Prymak, Proposition 4, Lemmas 5–7 and §3](https://arxiv.org/html/2510.25968v3). Their §3 takes a union with fixed frame counts; Theorem 1 gives eleven in dimension four. The argument here needs neither the 73-row table nor Lean.
 
@@ -37,7 +37,7 @@ is nonpositive off the diagonal of the center Gram matrix. Each matrix with entr
 
 ## Bounding the miss probability
 
-A fixed tip sees a uniform target on $S^3$ in the rotated coordinates. For each frame, let $n$ count directions, $p$ count non-antipodal pairs, $\beta$ be half their common separation and $\psi$ be a clipping radius. Shrink the hit caps to $y=\min(\pi/2-r,\psi)$. Two-term inclusion–exclusion bounds the miss probability by $M_n=1-n A(y)+p H(y,\beta)$, where $H$ is the area of one lens. Antipodal caps do not overlap. The guaranteed hits below follow from the centered inradii of the frames' convex hulls. At a threshold equality, use the probability bound instead.
+A fixed tip sees a uniform target on $S^3$ in the rotated coordinates. For each frame, let $n$ count directions, $p$ count non-antipodal pairs, $\beta$ be half their common separation and $\psi$ be a clipping radius. Shrink the hit caps to $y=\min(\pi/2-r,\psi)$. Two-term inclusion–exclusion bounds the miss probability by $M_n=1-n A(y)+p H(y,\beta)$, where $H$ is the area of one lens. Antipodal caps do not overlap. The guaranteed hits below follow from the centered inradii of the frames' convex hulls. The strict tests in the last column guarantee a direction inside the **open** hit cap. At equality a boundary direction can be tangent, so we use the inclusion–exclusion bound at that endpoint.
 
 | Frame | $n$ | $p$ | $b=\tan\beta$ | $\tan\psi$ | Set $M_n=0$ if |
 |---|---:|---:|---:|---:|---|
@@ -66,7 +66,7 @@ $$
 (0,0),\ (0,0),\ (g,-25/6),\ (g,-25/6),\ (g+4,-41/6),\ (4,3/2),\ (4,3/2),\ (0,11/2).
 $$
 
-The first two pieces decrease. On the third, $Q$ increases, so $D$ has no interior maximum. On pieces four through seven, $Q$ is at least $1/10$ at both ends by substitution, hence positive throughout by concavity. Switching from certain coverage to a miss bound can only jump upwards; the overlap and clipping transitions are continuous. At $t=\sqrt7/3$ the charge switches on and $D$ jumps down. The last piece increases up to $t=\sqrt{55/54}$ and then decreases. Besides $D(0)=0$, this leaves just three values:
+The first two pieces decrease. On the third, $Q$ increases, so $D$ has no interior maximum. On pieces four through seven, $Q$ is at least $1/10$ at both ends by substitution, hence positive throughout by concavity. At each coverage threshold the right-hand piece applies, including equality. The previous miss bound was zero; the new upper bound is nonnegative because it bounds an actual probability. The overlap and clipping transitions are continuous. At $t=\sqrt7/3$ the indicator includes equality, so $D$ drops by $\pi/100$ at the endpoint itself; the value just to its left must be checked separately. The last piece increases up to $t=\sqrt{55/54}$ and then decreases. Besides $D(0)=0$, this leaves just three values:
 
 1. **Just above $t=1/\sqrt{15}$.** With $\alpha=\arcsin(1/4)$, $\delta=\arctan(2/5)$ and $b=\sqrt{5/3}$, substitution gives $D=(5/6)[\pi-5\delta-5\alpha+(40b-50)/29]-(27/5)(\alpha-\sqrt{15}/16)$. Use $\pi<22/7$, $\delta>0.38$ (four terms of its alternating series), $\alpha>1/4$, $b<1.291$ and $\sqrt{15}<3.874$. Then $D<-0.00135$.
 2. **Just below $t=\sqrt7/3$.** Here $\sin\tau=\sqrt7/4$ and $\cos\tau=3/4$. Set $e=\pi/4-\tau=\arctan(8-3\sqrt7)\le8-3\sqrt7$. Substitution gives $D=7/4-69\pi/40+(39/10)e+207\sqrt7/160\le659/20-333\sqrt7/32-69\pi/40<-0.00157$.

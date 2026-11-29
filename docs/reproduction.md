@@ -2,6 +2,8 @@
 
 Run these commands from the repository root. The [hand proof](frame-mixture.md) requires neither Lean nor a coefficient file. The [Lean proof](proof.md) uses the table but not the hand proof or its checker.
 
+The [Linux verification workflow](../.github/workflows/verify.yml) checks the v1.2.0 tag and the main-branch commit in separate fresh jobs. [Run history](https://github.com/Don-Yin/conjecture-cap-body-illumination-4d/actions/workflows/verify.yml).
+
 ## Cross-check the hand proof
 
 With Python 3.12 and `python-flint` (tested: 0.9.0), run:
