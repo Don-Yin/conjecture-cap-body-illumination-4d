@@ -1,6 +1,6 @@
 name = "capbody"
-version = "1.2.0"
-defaultTargets = ["CapBody"]
+version = "1.3.0"
+defaultTargets = ["CapBody", "TwoFrameAudit"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,9 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "CapBody"
+
+# Compiling these two files runs the audit of the frame-mixture proof:
+# a failed check is a failed build.
+[[lean_lib]]
+name = "TwoFrameAudit"
+roots = ["TwoFrameGeometryAudit", "BoundaryAudit"]

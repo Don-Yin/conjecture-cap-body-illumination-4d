@@ -1,65 +1,65 @@
-✔ [2377/2453] Built CapBody.Targets (10s)
-ℹ [3075/3088] Built CapBody.Spikes (5.1s)
+✔ [2377/2497] Built CapBody.Targets (9.9s)
+ℹ [3075/3088] Built CapBody.Spikes (5.6s)
 info: CapBody/Spikes.lean:149:0: 'CapBody.apexHit_iff_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Spikes.lean:150:0: 'CapBody.illuminate_body' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3086/3088] Built CapBody.Normalization (2.2s)
+ℹ [3086/3088] Built CapBody.Normalization (2.4s)
 info: CapBody/Normalization.lean:162:0: 'CapBody.normalized_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Normalization.lean:163:0: 'CapBody.segment_meets_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3087/3152] Built CapBody.Radii (2.3s)
+ℹ [3087/3133] Built CapBody.Radii (2.6s)
 info: CapBody/Radii.lean:74:0: 'CapBody.center_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Radii.lean:75:0: 'CapBody.visible_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 ℹ [3189/3192] Built CapBody.Packing (2.1s)
 info: CapBody/Packing.lean:100:0: 'CapBody.sumScores' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Packing.lean:101:0: 'CapBody.separationFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Packing.lean:102:0: 'CapBody.pointwiseGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3191/3342] Built CapBody.Simplex (3.4s)
+ℹ [3191/3278] Built CapBody.Simplex (3.6s)
 info: CapBody/Simplex.lean:85:0: 'CapBody.simplex_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Simplex.lean:86:0: 'CapBody.simplex_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Simplex.lean:87:0: 'CapBody.equality_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Simplex.lean:88:0: 'CapBody.small_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3386/3407] Built CapBody.Row (252ms)
-✔ [3389/3409] Built CapBody.Numbers (265ms)
+✔ [3386/3407] Built CapBody.Row (228ms)
+✔ [3389/3409] Built CapBody.Numbers (249ms)
 ℹ [3396/3418] Built CapBody.Dual (1.0s)
 info: CapBody/Dual.lean:53:0: 'CapBody.paperDual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Dual.lean:54:0: 'CapBody.packingDual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Dual.lean:55:0: 'CapBody.meshCoverage' does not depend on any axioms
 info: CapBody/Dual.lean:56:0: 'CapBody.fiveMore' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3404/3418] Built CapBody.Mean (2.6s)
+ℹ [3404/3421] Built CapBody.Mean (3.1s)
 info: CapBody/Mean.lean:36:0: 'CapBody.meanPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Mean.lean:37:0: 'CapBody.angularMean' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3407/3421] Built CapBody.Angular (2.2s)
+ℹ [3407/3421] Built CapBody.Angular (2.3s)
 info: CapBody/Angular.lean:67:0: 'CapBody.separatedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Angular.lean:68:0: 'CapBody.existsAtMostFive' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3409/3428] Built CapBody.RandomReduction (2.2s)
+ℹ [3410/3428] Built CapBody.RandomReduction (2.3s)
 info: CapBody/RandomReduction.lean:144:0: 'CapBody.threshold_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/RandomReduction.lean:145:0: 'CapBody.patch_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/RandomReduction.lean:146:0: 'CapBody.ten_of_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3411/3428] Built CapBody.Surface (2.2s)
+ℹ [3412/3428] Built CapBody.Surface (2.3s)
 info: CapBody/Surface.lean:45:0: 'CapBody.uniform_back' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3412/3428] Built CapBody.Bonferroni (2.4s)
+ℹ [3413/3428] Built CapBody.Bonferroni (2.3s)
 info: CapBody/Bonferroni.lean:46:0: 'CapBody.five_bonferroni' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3413/3428] Built CapBody.Bridge (2.3s)
+ℹ [3414/3428] Built CapBody.Bridge (3.2s)
 info: CapBody/Bridge.lean:163:0: 'CapBody.region_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Bridge.lean:164:0: 'CapBody.ten_of_spherical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3416/3428] Built CapBody.DiskProjection (1.8s)
-ℹ [3417/3428] Built CapBody.SphereAnalysis (2.3s)
+✔ [3417/3428] Built CapBody.DiskProjection (3.6s)
+ℹ [3418/3428] Built CapBody.SphereAnalysis (3.6s)
 info: CapBody/SphereAnalysis.lean:136:0: 'CapBody.cap_boundary_null' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/SphereAnalysis.lean:137:0: 'CapBody.cutoff_null' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/SphereAnalysis.lean:138:0: 'CapBody.mean_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/SphereAnalysis.lean:139:0: 'CapBody.miss_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3420/3428] Built CapBody.DiskRotations (2.0s)
+ℹ [3420/3428] Built CapBody.DiskRotations (2.5s)
 info: CapBody/DiskRotations.lean:40:0: 'CapBody.disk_projection_of_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3421/3428] Built CapBody.LensIntegral (2.4s)
+ℹ [3421/3428] Built CapBody.LensIntegral (2.6s)
 info: CapBody/LensIntegral.lean:70:0: 'CapBody.eval_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/LensIntegral.lean:71:0: 'CapBody.lens_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3422/3428] Built CapBody.AngleBounds (2.3s)
-ℹ [3423/3428] Built CapBody.RandomFrame (2.1s)
+✔ [3422/3428] Built CapBody.AngleBounds (2.5s)
+ℹ [3423/3430] Built CapBody.RandomFrame (2.2s)
 info: CapBody/RandomFrame.lean:52:0: 'CapBody.quaternion_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/RandomFrame.lean:53:0: 'CapBody.ten_of_uniform_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
 ✔ [3424/3430] Built CapBody.MissCertificate (10s)
-✔ [3425/3430] Built CapBody.WeightCertificate (15s)
-✔ [3426/3431] Built CapBody.AreaCertificate (1.8s)
-ℹ [3429/3473] Built CapBody.Audit (2.0s)
+✔ [3426/3431] Built CapBody.WeightCertificate (16s)
+✔ [3427/3432] Built CapBody.AreaCertificate (1.9s)
+ℹ [3430/3487] Built CapBody.Audit (2.1s)
 info: CapBody/Audit.lean:59:0: 'CapBody.redundant_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Audit.lean:60:0: 'CapBody.ten_from_analytic_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Audit.lean:61:0: 'CapBody.ten_from_miss_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,28 +68,375 @@ info: CapBody/Audit.lean:63:0: 'CapBody.Cert.area_column' depends on axioms: [pr
 info: CapBody/Audit.lean:64:0: 'CapBody.Cert.weight_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Audit.lean:65:0: 'CapBody.all_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/Audit.lean:66:0: 'CapBody.ten_from_spherical_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3459/3473] Built CapBody.PolarFromDisk (2.4s)
+ℹ [3458/3487] Built CapBody.PolarFromDisk (2.5s)
 info: CapBody/PolarFromDisk.lean:100:0: 'CapBody.disk_first_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/PolarFromDisk.lean:101:0: 'CapBody.polar_of_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3460/3473] Built CapBody.LensFromDiskGeometry (2.8s)
+ℹ [3459/3487] Built CapBody.LensFromDiskGeometry (2.9s)
 info: CapBody/LensFromDiskGeometry.lean:69:0: 'CapBody.capPair_real_eq_diskCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3461/3473] Built CapBody.Obstruction (1.6s)
+ℹ [3460/3487] Built CapBody.Obstruction (1.7s)
 info: CapBody/Obstruction.lean:22:0: 'CapBody.quarter_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3462/3473] Built CapBody.NineObstruction (3.1s)
+ℹ [3461/3487] Built CapBody.NineObstruction (2.7s)
 info: CapBody/NineObstruction.lean:68:0: 'CapBody.two_budget_nine_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/NineObstruction.lean:69:0: 'CapBody.obtuse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3464/3473] Built CapBody.Tangent (2.5s)
+ℹ [3462/3487] Built CapBody.Tangent (2.5s)
 info: CapBody/Tangent.lean:82:0: 'CapBody.illuminates_iff_apexHit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3467/3473] Built CapBody.LensFromDisk (2.6s)
+ℹ [3463/3487] Built CapBody.TwoFrameGeometry.Bonferroni (2.1s)
+info: CapBody/TwoFrameGeometry/Bonferroni.lean:72:0: 'CapBody.TwoFrames.bonferroni_offDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3464/3487] Built CapBody.TwoFrameSpec (1.9s)
+ℹ [3466/3488] Built CapBody.DelsarteNine (2.0s)
+info: CapBody/DelsarteNine.lean:126:0: 'CapBody.TwoFrames.Delsarte.gram_sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/DelsarteNine.lean:127:0: 'CapBody.TwoFrames.Delsarte.inner_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/DelsarteNine.lean:128:0: 'CapBody.TwoFrames.Delsarte.inner_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/DelsarteNine.lean:129:0: 'CapBody.TwoFrames.Delsarte.cert_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/DelsarteNine.lean:130:0: 'CapBody.TwoFrames.Delsarte.card_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/DelsarteNine.lean:131:0: 'CapBody.TwoFrames.Delsarte.card_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3468/3491] Built CapBody.LensFromDisk (2.7s)
 info: CapBody/LensFromDisk.lean:152:0: 'CapBody.diskMeasure_lensCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/LensFromDisk.lean:153:0: 'CapBody.lensIntegralLaw_of_diskProjectionLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3469/3473] Built CapBody.UniformDiskSlices (1.0s)
-ℹ [3470/3473] Built CapBody.UniformDisk (2.2s)
+✔ [3469/3491] Built CapBody.TwoFrameScalar (10s)
+ℹ [3471/3491] Built CapBody.LargeCap (2.1s)
+info: CapBody/LargeCap.lean:64:0: 'CapBody.TwoFrames.large_cap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCap.lean:65:0: 'CapBody.TwoFrames.large_centers_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCap.lean:66:0: 'CapBody.TwoFrames.large_tips_card_of_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCap.lean:67:0: 'CapBody.TwoFrames.large_tips_penalty_of_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCap.lean:68:0: 'CapBody.TwoFrames.large_tips_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCap.lean:69:0: 'CapBody.TwoFrames.large_tips_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3472/3491] Built CapBody.RouteCheck (2.3s)
+ℹ [3473/3491] Built CapBody.TwoFrameGeometry.PairLens (2.9s)
+info: CapBody/TwoFrameGeometry/PairLens.lean:80:0: 'CapBody.TwoFrames.pair_lens_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/PairLens.lean:81:0: 'CapBody.TwoFrames.pair_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/PairLens.lean:82:0: 'CapBody.TwoFrames.antipodal_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3474/3491] Built CapBody.TwoFrameScalarThresholds (2.7s)
+ℹ [3476/3491] Built CapBody.LargeCapBudget (2.3s)
+info: CapBody/LargeCapBudget.lean:58:0: 'CapBody.TwoFrames.open_area_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCapBudget.lean:59:0: 'CapBody.TwoFrames.rhs_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/LargeCapBudget.lean:60:0: 'CapBody.TwoFrames.mixture_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3478/3491] Built CapBody.TwoFrameGeometry.MissBound (2.3s)
+info: CapBody/TwoFrameGeometry/MissBound.lean:95:0: 'CapBody.TwoFrames.clipped_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/MissBound.lean:96:0: 'CapBody.TwoFrames.frame_miss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3479/3491] Built CapBody.TwoFrameGeometry.Frames (2.4s)
+info: CapBody/TwoFrameGeometry/Frames.lean:108:0: 'CapBody.TwoFrames.simplex_miss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/Frames.lean:109:0: 'CapBody.TwoFrames.axes_miss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3480/3491] Built CapBody.UniformDiskSlices (2.1s)
+ℹ [3481/3491] Built CapBody.TwoFrameGeometry.Patch (2.3s)
+info: CapBody/TwoFrameGeometry/Patch.lean:150:0: 'CapBody.TwoFrames.expected_frameMisses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/Patch.lean:151:0: 'CapBody.TwoFrames.patch_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/Patch.lean:152:0: 'CapBody.TwoFrames.ten_of_frame_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3482/3491] Built CapBody.UniformDisk (2.5s)
 info: CapBody/UniformDisk.lean:98:0: 'CapBody.standard_disk_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/UniformDisk.lean:99:0: 'CapBody.uniform_disk_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3471/3473] Built CapBody.TenDirections (1.9s)
+ℹ [3483/3491] Built CapBody.TwoFrameGeometry (2.1s)
+info: CapBody/TwoFrameGeometry.lean:58:0: 'CapBody.TwoFrames.mixture_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry.lean:59:0: 'CapBody.TwoFrames.ten_of_two_frame_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry.lean:60:0: 'CapBody.TwoFrames.ten_of_scalar_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3484/3491] Built CapBody.TenDirections (1.0s)
 info: CapBody/TenDirections.lean:19:0: 'CapBody.uniform_polar_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/TenDirections.lean:20:0: 'CapBody.uniform_lens_integral_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CapBody/TenDirections.lean:21:0: 'CapBody.ten_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3472/3473] Built CapBody (1.9s)
-Build completed successfully (3473 jobs).
+ℹ [3485/3491] Built CapBody.TwoFrameGeometry.Checks (2.3s)
+info: CapBody/TwoFrameGeometry/Checks.lean:64:0: 'CapBody.TwoFrames.simplex_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/Checks.lean:65:0: 'CapBody.TwoFrames.axes_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameGeometry/Checks.lean:66:0: 'CapBody.TwoFrames.axes_pair_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3486/3491] Built CapBody.TwoFrameAssembly (1.0s)
+info: CapBody/TwoFrameAssembly.lean:16:0: 'CapBody.TwoFrames.scalar_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameAssembly.lean:17:0: 'CapBody.TwoFrames.large_cap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CapBody/TwoFrameAssembly.lean:18:0: 'CapBody.TwoFrames.ten_directions_frame_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3487/3491] Built TwoFrameGeometryAudit (28s)
+info: TwoFrameGeometryAudit.lean:148:0: interface: ScalarBudget, LargeCapLaw, m5, m8, missBound, pairLens, cutoff come from CapBody.TwoFrameSpec; TenDirectionTarget from CapBody.Targets; large_cap_law from CapBody.LargeCap; scalar_budget from CapBody.TwoFrameScalar
+info: TwoFrameGeometryAudit.lean:148:0: not imported at all: [CapBody,
+ CapBody.Audit,
+ CapBody.TenDirections,
+ CapBody.MissCertificate,
+ CapBody.WeightCertificate,
+ CapBody.AreaCertificate,
+ CapBody.AngleBounds,
+ CapBody.NineObstruction,
+ CapBody.Obstruction,
+ CapBody.Tangent]
+info: TwoFrameGeometryAudit.lean:148:0: negative control: CapBody.ten_of_uniform_rows is rejected (32 listed old-route constants, 54 constants of old-route modules, e.g. [CapBody.gaugeRows,
+ CapBody.paperRows,
+ CapBody.Row,
+ CapBody.scale,
+ CapBody.columnOK,
+ CapBody.tiles])
+info: TwoFrameGeometryAudit.lean:148:0: statement: CapBody.TwoFrames.ten_of_two_frame_bounds : CapBody.TwoFrames.ScalarBudget →
+  CapBody.TwoFrames.LargeCapLaw → CapBody.TenDirectionTarget
+info: TwoFrameGeometryAudit.lean:148:0: axioms of CapBody.TwoFrames.ten_of_two_frame_bounds: [propext, Classical.choice, Quot.sound]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrames.ten_of_two_frame_bounds: 51068 reachable constants, 239 from CapBody modules; none of the 54 listed old-route constants, none declared in [CapBody.Numbers,
+ CapBody.Row,
+ CapBody.Dual,
+ CapBody.Bridge,
+ CapBody.Bonferroni,
+ CapBody.Angular,
+ CapBody.Mean,
+ CapBody.Packing]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrames.ten_of_two_frame_bounds: CapBody modules with a reachable constant: [CapBody.DiskProjection,
+ CapBody.DiskRotations,
+ CapBody.LargeCap,
+ CapBody.LargeCapBudget,
+ CapBody.LensFromDisk,
+ CapBody.LensFromDiskGeometry,
+ CapBody.LensIntegral,
+ CapBody.Normalization,
+ CapBody.PolarFromDisk,
+ CapBody.Radii,
+ CapBody.RandomFrame,
+ CapBody.RandomReduction,
+ CapBody.Simplex,
+ CapBody.SphereAnalysis,
+ CapBody.Spikes,
+ CapBody.Surface,
+ CapBody.Targets,
+ CapBody.TwoFrameGeometry,
+ CapBody.TwoFrameGeometry.Bonferroni,
+ CapBody.TwoFrameGeometry.Frames,
+ CapBody.TwoFrameGeometry.MissBound,
+ CapBody.TwoFrameGeometry.PairLens,
+ CapBody.TwoFrameGeometry.Patch,
+ CapBody.TwoFrameSpec,
+ CapBody.UniformDisk,
+ CapBody.UniformDiskSlices]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.DiskProjection (5 reachable, 3 shown): [CapBody.DiskProjectionLaw, CapBody.diskMeasure, CapBody.planeCoords]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.DiskRotations (2 reachable, 2 shown): [CapBody.align_pair, CapBody.disk_projection_of_standard]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.LargeCap (5 reachable, 5 shown): [CapBody.TwoFrames.cos_two_cutoff,
+ CapBody.TwoFrames.cutoff_nonneg,
+ CapBody.TwoFrames.large_centers_inner,
+ CapBody.TwoFrames.large_tips_card_of_law,
+ CapBody.TwoFrames.large_tips_penalty_of_law]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.LargeCapBudget (4 reachable, 4 shown): [CapBody.TwoFrames.mixture_budget,
+ CapBody.TwoFrames.open_area_budget,
+ CapBody.TwoFrames.rhs_budget,
+ CapBody.TwoFrames.visible_of_open]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.LensFromDisk (10 reachable, 2 shown): [CapBody.diskMeasure_lensCuts, CapBody.mem_lensRegion_polar]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.LensFromDiskGeometry (3 reachable, 3 shown): [CapBody.lensCuts,
+ CapBody.lens_beta_range,
+ CapBody.measurableSet_lensCuts]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.LensIntegral (5 reachable, 1 shown): [CapBody.eval_lens]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.Normalization (16 reachable, 3 shown): [CapBody.normalized_presentation,
+ CapBody.segment_meets_ball,
+ CapBody.visible]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.PolarFromDisk (5 reachable, 2 shown): [CapBody.disk_first_slice, CapBody.polar_of_disk]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.Radii (8 reachable, 6 shown): [CapBody.center,
+ CapBody.center_separation,
+ CapBody.center_unit,
+ CapBody.cos_radius,
+ CapBody.radius,
+ CapBody.radius_range]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.RandomFrame (19 reachable, 1 shown): [CapBody.quaternion_orbit]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.RandomReduction (12 reachable, 9 shown): [CapBody.Rotation,
+ CapBody.S3,
+ CapBody.back,
+ CapBody.closedCap,
+ CapBody.meas_closedCap,
+ CapBody.meas_openCap,
+ CapBody.openCap,
+ CapBody.opposite,
+ CapBody.sphere_unit]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.Simplex (10 reachable, 4 shown): [CapBody.simplex,
+ CapBody.simplex_cover,
+ CapBody.simplex_gram,
+ CapBody.simplex_unit]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.SphereAnalysis (7 reachable, 5 shown): [CapBody.PolarLaw,
+ CapBody.area4,
+ CapBody.beta,
+ CapBody.closed_area,
+ CapBody.open_area]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.Spikes (21 reachable, 16 shown): [CapBody.ApexHit,
+ CapBody.apexHit_iff_open,
+ CapBody.apexHit_illuminates,
+ CapBody.apex_mem,
+ CapBody.ball_subset_body,
+ CapBody.ball_subset_spike,
+ CapBody.body,
+ CapBody.capBody_presentation,
+ CapBody.closed_body,
+ CapBody.compact_spike,
+ CapBody.illuminate_body,
+ CapBody.mem_ball,
+ CapBody.mem_body,
+ CapBody.mem_spike,
+ CapBody.radial_patch,
+ CapBody.spike]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.Surface (9 reachable, 3 shown): [CapBody.instIsProbabilityMeasureElemES3UniformSphere,
+ CapBody.uniformSphere,
+ CapBody.uniform_back]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.Targets (5 reachable, 5 shown): [CapBody.E,
+ CapBody.Illuminates,
+ CapBody.IsCapBody,
+ CapBody.TenDirectionTarget,
+ CapBody.ball]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameGeometry (2 reachable, 2 shown): [CapBody.TwoFrames.mixture_total,
+ CapBody.TwoFrames.ten_of_two_frame_bounds]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameGeometry.Bonferroni (4 reachable, 3 shown): [CapBody.TwoFrames.bonferroni_offDiag,
+ CapBody.TwoFrames.count_bonferroni,
+ CapBody.TwoFrames.pointwise_bonferroni]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameGeometry.Frames (14 reachable, 13 shown): [CapBody.TwoFrames.axes,
+ CapBody.TwoFrames.axesPairs,
+ CapBody.TwoFrames.axesPairs_card,
+ CapBody.TwoFrames.axes_apply,
+ CapBody.TwoFrames.axes_cover,
+ CapBody.TwoFrames.axes_gram,
+ CapBody.TwoFrames.axes_inner,
+ CapBody.TwoFrames.axes_miss_le,
+ CapBody.TwoFrames.axes_pairData,
+ CapBody.TwoFrames.axes_unit,
+ CapBody.TwoFrames.simplex_miss_le,
+ CapBody.TwoFrames.simplex_pairData,
+ CapBody.TwoFrames.simplex_pairs_card]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameGeometry.MissBound (11 reachable, 10 shown): [CapBody.TwoFrames.PairData,
+ CapBody.TwoFrames.PairData.anti,
+ CapBody.TwoFrames.PairData.mk,
+ CapBody.TwoFrames.PairData.sep,
+ CapBody.TwoFrames.PairData.sub,
+ CapBody.TwoFrames.PairData.unit,
+ CapBody.TwoFrames.clipped_union_bound,
+ CapBody.TwoFrames.frameMissed,
+ CapBody.TwoFrames.frame_miss_le,
+ CapBody.TwoFrames.meas_frameMissed]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameGeometry.PairLens (5 reachable, 4 shown): [CapBody.TwoFrames.antipodal_disjoint,
+ CapBody.TwoFrames.exists_pair_axes,
+ CapBody.TwoFrames.pair_disjoint,
+ CapBody.TwoFrames.pair_lens_law]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameGeometry.Patch (14 reachable, 9 shown): [CapBody.TwoFrames.FrameMiss,
+ CapBody.TwoFrames.expected_frameMisses,
+ CapBody.TwoFrames.frameMiss_iff,
+ CapBody.TwoFrames.frameMisses,
+ CapBody.TwoFrames.inner_rotate,
+ CapBody.TwoFrames.mem_frameMisses,
+ CapBody.TwoFrames.pad_ten,
+ CapBody.TwoFrames.patch_frame,
+ CapBody.TwoFrames.ten_of_frame_mixture]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrameSpec (15 reachable, 7 shown): [CapBody.TwoFrames.LargeCapLaw,
+ CapBody.TwoFrames.ScalarBudget,
+ CapBody.TwoFrames.cutoff,
+ CapBody.TwoFrames.m5,
+ CapBody.TwoFrames.m8,
+ CapBody.TwoFrames.missBound,
+ CapBody.TwoFrames.pairLens]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.UniformDisk (14 reachable, 2 shown): [CapBody.standard_disk_projection, CapBody.uniform_disk_projection]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.UniformDiskSlices (14 reachable, 6 shown): [CapBody.UniformDisk.conePatch,
+ CapBody.UniformDisk.energy,
+ CapBody.UniformDisk.fst_energy_map,
+ CapBody.UniformDisk.measurableSet_conePatch,
+ CapBody.UniformDisk.shiftedNormSq_map,
+ CapBody.UniformDisk.volume_conePatch]
+info: TwoFrameGeometryAudit.lean:148:0: statement: CapBody.TwoFrames.ten_of_scalar_budget : CapBody.TwoFrames.ScalarBudget → CapBody.TenDirectionTarget
+info: TwoFrameGeometryAudit.lean:148:0: axioms of CapBody.TwoFrames.ten_of_scalar_budget: [propext, Classical.choice, Quot.sound]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrames.ten_of_scalar_budget: 51100 reachable constants, 263 from CapBody modules; none of the 54 listed old-route constants, none declared in [CapBody.Numbers,
+ CapBody.Row,
+ CapBody.Dual,
+ CapBody.Bridge,
+ CapBody.Bonferroni,
+ CapBody.Angular,
+ CapBody.Mean,
+ CapBody.Packing]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrames.ten_of_scalar_budget: CapBody modules with a reachable constant: [CapBody.DelsarteNine,
+ CapBody.DiskProjection,
+ CapBody.DiskRotations,
+ CapBody.LargeCap,
+ CapBody.LargeCapBudget,
+ CapBody.LensFromDisk,
+ CapBody.LensFromDiskGeometry,
+ CapBody.LensIntegral,
+ CapBody.Normalization,
+ CapBody.PolarFromDisk,
+ CapBody.Radii,
+ CapBody.RandomFrame,
+ CapBody.RandomReduction,
+ CapBody.Simplex,
+ CapBody.SphereAnalysis,
+ CapBody.Spikes,
+ CapBody.Surface,
+ CapBody.Targets,
+ CapBody.TwoFrameGeometry,
+ CapBody.TwoFrameGeometry.Bonferroni,
+ CapBody.TwoFrameGeometry.Frames,
+ CapBody.TwoFrameGeometry.MissBound,
+ CapBody.TwoFrameGeometry.PairLens,
+ CapBody.TwoFrameGeometry.Patch,
+ CapBody.TwoFrameSpec,
+ CapBody.UniformDisk,
+ CapBody.UniformDiskSlices]
+info: TwoFrameGeometryAudit.lean:148:0: statement: CapBody.TwoFrames.ten_directions_frame_mixture : CapBody.TenDirectionTarget
+info: TwoFrameGeometryAudit.lean:148:0: axioms of CapBody.TwoFrames.ten_directions_frame_mixture: [propext, Classical.choice, Quot.sound]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrames.ten_directions_frame_mixture: 51531 reachable constants, 306 from CapBody modules; none of the 54 listed old-route constants, none declared in [CapBody.Numbers,
+ CapBody.Row,
+ CapBody.Dual,
+ CapBody.Bridge,
+ CapBody.Bonferroni,
+ CapBody.Angular,
+ CapBody.Mean,
+ CapBody.Packing]
+info: TwoFrameGeometryAudit.lean:148:0: CapBody.TwoFrames.ten_directions_frame_mixture: CapBody modules with a reachable constant: [CapBody.DelsarteNine,
+ CapBody.DiskProjection,
+ CapBody.DiskRotations,
+ CapBody.LargeCap,
+ CapBody.LargeCapBudget,
+ CapBody.LensFromDisk,
+ CapBody.LensFromDiskGeometry,
+ CapBody.LensIntegral,
+ CapBody.Normalization,
+ CapBody.PolarFromDisk,
+ CapBody.Radii,
+ CapBody.RandomFrame,
+ CapBody.RandomReduction,
+ CapBody.Simplex,
+ CapBody.SphereAnalysis,
+ CapBody.Spikes,
+ CapBody.Surface,
+ CapBody.Targets,
+ CapBody.TwoFrameAssembly,
+ CapBody.TwoFrameGeometry,
+ CapBody.TwoFrameGeometry.Bonferroni,
+ CapBody.TwoFrameGeometry.Frames,
+ CapBody.TwoFrameGeometry.MissBound,
+ CapBody.TwoFrameGeometry.PairLens,
+ CapBody.TwoFrameGeometry.Patch,
+ CapBody.TwoFrameScalar,
+ CapBody.TwoFrameSpec,
+ CapBody.UniformDisk,
+ CapBody.UniformDiskSlices]
+✔ [3488/3491] Built CapBody (1.0s)
+ℹ [3490/3491] Built BoundaryAudit (2.4s)
+info: BoundaryAudit.lean:12:0: 'CapBody.TwoFrames.scalar_budget_any_convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryAudit.lean:13:0: 'CapBody.TwoFrames.large_cap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryAudit.lean:14:0: 'CapBody.TwoFrames.ten_directions_frame_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryAudit.lean:15:0: CapBody.TwoFrames.scalar_budget_any_convention: no old numerical table or conclusion in the proof closure; project modules [CapBody.SphereAnalysis,
+ CapBody.TwoFrameScalar,
+ CapBody.TwoFrameScalarThresholds,
+ CapBody.TwoFrameSpec]
+info: BoundaryAudit.lean:16:0: CapBody.TwoFrames.large_cap_law: no old numerical table or conclusion in the proof closure; project modules [CapBody.DelsarteNine,
+ CapBody.LargeCap,
+ CapBody.Targets,
+ CapBody.TwoFrameSpec]
+info: BoundaryAudit.lean:17:0: CapBody.TwoFrames.ten_directions_frame_mixture: no old numerical table or conclusion in the proof closure; project modules [CapBody.DelsarteNine,
+ CapBody.DiskProjection,
+ CapBody.DiskRotations,
+ CapBody.LargeCap,
+ CapBody.LargeCapBudget,
+ CapBody.LensFromDisk,
+ CapBody.LensFromDiskGeometry,
+ CapBody.LensIntegral,
+ CapBody.Normalization,
+ CapBody.PolarFromDisk,
+ CapBody.Radii,
+ CapBody.RandomFrame,
+ CapBody.RandomReduction,
+ CapBody.Simplex,
+ CapBody.SphereAnalysis,
+ CapBody.Spikes,
+ CapBody.Surface,
+ CapBody.Targets,
+ CapBody.TwoFrameAssembly,
+ CapBody.TwoFrameGeometry,
+ CapBody.TwoFrameScalar,
+ CapBody.TwoFrameSpec,
+ CapBody.UniformDisk,
+ CapBody.UniformDiskSlices,
+ CapBody.TwoFrameGeometry.Bonferroni,
+ CapBody.TwoFrameGeometry.Frames,
+ CapBody.TwoFrameGeometry.MissBound,
+ CapBody.TwoFrameGeometry.PairLens,
+ CapBody.TwoFrameGeometry.Patch]
+info: BoundaryAudit.lean:18:0: CapBody.ten_of_uniform_rows: detected old numerical route (5 forbidden dependencies)
+Build completed successfully (3491 jobs).

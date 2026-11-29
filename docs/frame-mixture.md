@@ -2,7 +2,7 @@
 
 Choose **one** set of lights: the five unit vertex vectors of a regular simplex centered at the origin (each distinct pair has inner product $-1/4$) with probability $5/6$, or the eight signed coordinate vectors with probability $1/6$. Rotate the chosen set uniformly and add one inward radial direction per missed tip. The point of the choice is to average the **number of initial lights as well as the number of misses**, not to use both sets at once.
 
-This is a hand proof for the same convex union of a ball and finitely many spikes as the [table proof](proof.md). It uses the rotation, spherical cap intersections and patching argument of [Arman, Kaire and Prymak, Proposition 4, Lemmas 5–7 and §3](https://arxiv.org/html/2510.25968v3). Their §3 takes a union with fixed frame counts; Theorem 1 gives eleven in dimension four. The argument here needs neither the 73-row table nor Lean.
+This is a hand proof for the same convex union of a ball and finitely many spikes as the [table proof](proof.md). It uses the rotation, spherical cap intersections and patching argument of [Arman, Kaire and Prymak, Proposition 4, Lemmas 5–7 and §3](https://arxiv.org/html/2510.25968v3). Their §3 takes a union with fixed frame counts; Theorem 1 gives eleven in dimension four. The argument here needs neither the 73-row table nor Lean. Since v1.3.0 [Lean checks it as well](#what-lean-checks).
 
 ## What one missed tip costs
 
@@ -75,3 +75,17 @@ The first two pieces decrease. On the third, $Q$ increases, so $D$ has no interi
 The last two comparisons use only $\sqrt7>2.64575$, $\sqrt{2970}>54.4977$ and $\pi>3.14159$. Squaring checks the radical bounds; the alternating series in $\pi=16\arctan(1/5)-4\arctan(1/239)$ suffices for both bounds on $\pi$. This proves (1) for all radii.
 
 The optional [Arb checker](../scripts/check-frame-mixture.py) takes both ends of every piece and the larger root of $Q$ if it is interior. [Replay its eight bounds](reproduction.md#cross-check-the-hand-proof); it reads no coefficient table, does not sample radii and is not a premise of the hand proof.
+
+## What Lean checks
+
+[`ten_directions_frame_mixture`](../lean/CapBody/TwoFrameAssembly.lean) proves the target of the [table proof](proof.md#what-lean-checks) by this argument and has no hypotheses. The Arb checker is not an input.
+
+| Step | Lean |
+| --- | --- |
+| At most nine large caps, equality at the cutoff included | The cubic certificate: [`card_le_nine`](../lean/CapBody/DelsarteNine.lean), [`large_tips_card`](../lean/CapBody/LargeCap.lean) |
+| The miss bounds $M_5$ and $M_8$ | [`bonferroni_offDiag`](../lean/CapBody/TwoFrameGeometry/Bonferroni.lean), [`pair_lens_law`](../lean/CapBody/TwoFrameGeometry/PairLens.lean), [`frame_miss_le`](../lean/CapBody/TwoFrameGeometry/MissBound.lean), [`simplex_miss_le`, `axes_miss_le`](../lean/CapBody/TwoFrameGeometry/Frames.lean) |
+| Inequality (1) for every radius | [`scalar_budget`](../lean/CapBody/TwoFrameScalar.lean) |
+| Expected total at most $1099/100$ | [`mixture_budget`](../lean/CapBody/LargeCapBudget.lean), [`mixture_total`](../lean/CapBody/TwoFrameGeometry.lean) |
+| One frame in one orientation needs at most ten directions | [`expected_frameMisses`, `patch_frame`, `ten_of_frame_mixture`](../lean/CapBody/TwoFrameGeometry/Patch.lean) |
+
+Lean proves (1) piece by piece from monotonicity, convexity and rational bounds on the constants; it samples no radius. [`scalar_budget_closed`](../lean/CapBody/TwoFrameScalar.lean) gives it on the closed range $0\le r\le\pi/2$ with the charge of $1/100$ only strictly above $\tau$. At equality in the tests $\sin r<1/4$ and $\sin r<1/2$ a hit is no longer guaranteed: [`simplex_threshold_sharp` and `axes_threshold_sharp`](../lean/CapBody/TwoFrameGeometry/Checks.lean) exhibit a target in no open hit cap. For the packing bound Lean uses the cubic certificate alone. [Two audits](reproduction.md#audit-the-frame-mixture-proof) confirm that the proof depends on no row of the 73-row table and on no theorem of the table proof that concludes ten directions.

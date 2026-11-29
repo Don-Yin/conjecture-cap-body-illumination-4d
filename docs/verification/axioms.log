@@ -9,3 +9,6 @@
 'CapBody.uniform_polar_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapBody.uniform_lens_integral_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapBody.ten_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.TwoFrames.scalar_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.TwoFrames.large_cap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.TwoFrames.ten_directions_frame_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]

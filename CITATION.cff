@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
-version: '1.2.0'
-doi: 10.5281/zenodo.24636387
+version: '1.3.0'
+doi: 10.5281/zenodo.24640829
 title: "A complete Lean proof of the ten-direction illumination bound for four-dimensional cap bodies with finitely many tips"
 license: Apache-2.0
 message: >-
@@ -10,7 +10,7 @@ message: >-
   generated certificate tables and summary. Third-party terms are unchanged. See LICENSE.
 authors:
   - family-names: Don
-abstract: "At most ten directions illuminate any four-dimensional cap body with finitely many tips, without a symmetry assumption. Lean proves the bound from the definition of a cap body: the uniform measure on the unit 3-sphere projects onto the uniform measure on a planar unit disk, giving the two integration formulas that v1.1.0 assumed. The kernel also checks all 219 inequalities in the unchanged table. A separate hand proof needs no table. Both arguments build on the random illumination method of Arman, Kaire and Prymak, who obtained an upper bound of eleven. Sharpness is not claimed."
+abstract: "At most ten directions illuminate every four-dimensional cap body with finitely many tips, without a symmetry assumption. This version adds a second Lean proof of the same bound. It chooses either five simplex directions or eight signed coordinate directions, rotates the chosen frame and adds a light for each missed tip. The expected total is at most 10.99, so some choice uses at most ten lights. The new proof uses neither the first proof's 73-row table nor its conclusion. Both build on the random illumination method of Arman, Kaire and Prymak. Sharpness is not claimed."
 keywords:
   - "Lean 4"
   - "formal verification"

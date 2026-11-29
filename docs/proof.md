@@ -1,6 +1,6 @@
 # The Lean proof: five initial directions and at most five more
 
-This is the table proof. It rotates one regular simplex, pays for the missed apices with a 73-row table, and is checked by Lean from the definition of a cap body to the bound: [`ten_directions`](../lean/CapBody/TenDirections.lean) has no hypotheses. The [hand proof](frame-mixture.md) chooses between two frames instead and uses no table; it is not formalized.
+This is the table proof. It rotates one regular simplex, pays for the missed apices with a 73-row table, and is checked by Lean from the definition of a cap body to the bound: [`ten_directions`](../lean/CapBody/TenDirections.lean) has no hypotheses. The [second proof](frame-mixture.md) chooses between two frames instead and uses no table. Since v1.3.0 Lean checks it too, as the separate theorem [`ten_directions_frame_mixture`](../lean/CapBody/TwoFrameAssembly.lean).
 
 Let $B$ be the closed unit ball in $\mathbb R^4$. A spike is the convex hull of $B$ and one point $p$ outside it. The target is a **convex union** of $B$ and finitely many such spikes. It is not the convex hull of an arbitrary list of apices. A unit vector illuminates a boundary point if its ray from that point enters the **interior** of the body. The ten directions may repeat. There is no symmetry assumption and no matching lower bound here.
 
@@ -106,7 +106,7 @@ uniform_lens_integral_law : LensIntegralLaw uniformSphere
 ten_directions : TenDirectionTarget
 ```
 
-Here `ten_directions` is the v1.1.0 theorem `ten_from_spherical_laws` applied to the two laws. Its statement is the target defined in [`Targets.lean`](../lean/CapBody/Targets.lean), a file that is byte for byte the same in v1.0.0, v1.1.0 and this version:
+Here `ten_directions` is the v1.1.0 theorem `ten_from_spherical_laws` applied to the two laws. Its statement is the target defined in [`Targets.lean`](../lean/CapBody/Targets.lean), a file that is byte for byte the same in every version since v1.0.0:
 
 ```lean
 abbrev E := EuclideanSpace ℝ (Fin 4)
@@ -123,8 +123,8 @@ def TenDirectionTarget : Prop := ∀ K : Set E, IsCapBody K →
   ∃ v : Fin 10 → E, (∀ i, ‖v i‖ = 1) ∧ ∀ x ∈ frontier K, ∃ i, Illuminates K x (v i)
 ```
 
-The eight modules added in v1.2.0 are `DiskProjection`, `UniformDiskSlices`, `UniformDisk`, `DiskRotations`, `PolarFromDisk`, `LensFromDiskGeometry`, `LensFromDisk` and `TenDirections`. The 26 modules of v1.1.0 under `lean/CapBody/` are unchanged. Where their comments call the two laws hypotheses or external inputs, they describe their own theorems, such as `ten_from_spherical_laws`. That theorem and the earlier interfaces `ten_from_analytic_inputs` and `ten_from_miss_weight` still take their arguments; the last two take numerical ones. The separate [Arb replay](reproduction.md#regenerate-the-table) is not an input to any of them.
+The eight modules added in v1.2.0 are `DiskProjection`, `UniformDiskSlices`, `UniformDisk`, `DiskRotations`, `PolarFromDisk`, `LensFromDiskGeometry`, `LensFromDisk` and `TenDirections`. The 26 modules of v1.1.0 under `lean/CapBody/` are unchanged. Where their comments call the two laws hypotheses or external inputs, they describe their own theorems, such as `ten_from_spherical_laws`. That theorem and the earlier interfaces `ten_from_analytic_inputs` and `ten_from_miss_weight` still take their arguments; the last two take numerical ones. The separate [Arb replay](reproduction.md#regenerate-the-table) is not an input to any of them. Version 1.3.0 leaves these 34 files unchanged. It adds fifteen modules and two audit files for the [second proof](frame-mixture.md#what-lean-checks).
 
-The [axiom report](verification/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound` for the four declarations above, and the [kernel replay](verification/kernel-replay.log) covers all 35 modules. An axiom list does not show whether a theorem has hypotheses; read that from the statement of `ten_directions`. Lean does not check the hand proof, bodies with infinitely many apices, or any lower bound.
+The [axiom report](verification/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound` for the four declarations above, and the [kernel replay](verification/kernel-replay.log) covers all 52 modules: the 35 of v1.2.0, the fifteen new ones and the two audits. An axiom list does not show whether a theorem has hypotheses; read that from the statement of `ten_directions`. Lean does not check bodies with infinitely many apices or any lower bound.
 
 **Why not nine?** [A limit of these two budgets](../lean/CapBody/NineObstruction.lean) is already visible at ten formal radii of $\pi/4$: both scalar budgets admit them, but the union bound makes the expected number of initial lights plus misses greater than ten for any positive number of initial lights. They are not a packing: $S^3$ admits at most eight centers with pairwise nonpositive inner products. This is an obstruction to a relaxation, not an example requiring ten directions.

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Rebuild one checkout of this repository on a fresh Linux machine and recheck it:
-# pinned Lean and Mathlib, every module compiled here, the committed axiom report
-# reproduced, every module replayed through the kernel, then the checks without Lean.
+# pinned Lean and Mathlib, every module compiled here without a warning, the committed
+# axiom report and frame-mixture audits reproduced, every module replayed through the
+# kernel, then the checks without Lean.
 #   EXPECT_SHA=<commit> bash verify.sh <checkout>
 set -euo pipefail
 die() { echo "::error::$*" >&2; exit 1; }
@@ -10,6 +11,11 @@ work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/verify.XXXXXX")
 
 [ "$(git -C "$subject" rev-parse HEAD)" = "${EXPECT_SHA:?}" ] || die "the checkout is not at $EXPECT_SHA"
 [ -z "$(git -C "$subject" status --porcelain --ignored)" ] || die "the checkout is not pristine"
+
+# The frame-mixture proof and its two audits date from v1.3.0. The v1.2.0 release, frozen
+# at this commit, is the only tree checked without them.
+frames=true
+[ "$EXPECT_SHA" != 0e30b3ad2dba56747e82afa7fd17cbbed4418ee9 ] || frames=false
 
 # The run writes about 12 GiB. Only GitHub's own disposable Ubuntu image may make room,
 # by deleting two preinstalled SDKs it never uses; any other machine stops here.
@@ -46,19 +52,47 @@ echo "7420d4b7944b50b4bf486534004aa81b37def33b9bbe3a43b37695b14855b1d4  lake-man
 lake exe cache get
 lake build --no-build Mathlib
 
-# Every tracked module is compiled in this run, and nothing else is.
+# Every tracked module is compiled in this run, none with a warning, and nothing else is.
 git ls-files '*.lean' | sed 's/\.lean$//; s|/|.|g' | LC_ALL=C sort > "$work/modules"
-LEAN_NUM_THREADS=1 lake build 2>&1 | tee "$work/build.log"
+LEAN_NUM_THREADS=1 lake build --wfail 2>&1 | tee "$work/build.log"
 sed -nE 's#^[^ ]+ \[[0-9]+/[0-9]+\] Built ([^ ]+).*#\1#p' "$work/build.log" | LC_ALL=C sort > "$work/built"
 diff "$work/modules" "$work/built" || die "the modules compiled here are not exactly the tracked sources"
 
 # The fresh axiom report is the committed one and names only the three standard axioms.
-LEAN_NUM_THREADS=1 lake env lean CapBody/Audit.lean > "$work/axioms.log"
-LEAN_NUM_THREADS=1 lake env lean CapBody/TenDirections.lean >> "$work/axioms.log"
+reported=(CapBody/Audit.lean CapBody/TenDirections.lean)
+if $frames; then reported+=(CapBody/TwoFrameAssembly.lean); fi
+for file in "${reported[@]}"; do LEAN_NUM_THREADS=1 lake env lean "$file"; done > "$work/axioms.log"
 diff ../docs/verification/axioms.log "$work/axioms.log" || die "the axiom report differs from docs/verification/axioms.log"
 standard='(propext|Classical\.choice|Quot\.sound)'
 if tr -s '\n ' ' ' < "$work/axioms.log" | grep -oE 'axioms: \[[^]]*\]' | grep -vxE "axioms: \[$standard(, $standard)*\]"; then
   die "the axiom report names an axiom other than propext, Classical.choice, Quot.sound"
+fi
+
+if $frames; then
+  # The frame-mixture theorem states the target, written out with Mathlib's own notions.
+  # No table row and no earlier ten-direction theorem is among the constants its proof
+  # depends on, and the same detectors reject the table proof. Lean stops at the first
+  # failed check. The fresh output of both audits is the committed one.
+  LEAN_NUM_THREADS=1 lake env lean TwoFrameGeometryAudit.lean > "$work/two-frame-geometry-audit.log"
+  LEAN_NUM_THREADS=1 lake env lean BoundaryAudit.lean > "$work/boundary-audit.log"
+  for log in two-frame-geometry-audit boundary-audit; do
+    diff "../docs/verification/$log.log" "$work/$log.log" || die "the audit differs from docs/verification/$log.log"
+  done
+  theorem='CapBody\.TwoFrames\.ten_directions_frame_mixture'
+  grep -E "^(negative control: |statement: $theorem : |axioms of $theorem: )" \
+    "$work/two-frame-geometry-audit.log" > "$work/verdict" || true
+  cat "$work/verdict"
+  [ "$(wc -l < "$work/verdict")" -eq 3 ] || die "the audit lacks its negative control, its statement or its axiom list"
+  # The fourteen modules of that proof use no keyword that bypasses the kernel or adds an
+  # assumption. The scan passes only with grep status 1: every file was read and no line
+  # was selected.
+  git ls-files 'CapBody/TwoFrame*' 'CapBody/LargeCap*' CapBody/DelsarteNine.lean > "$work/scanned"
+  [ "$(wc -l < "$work/scanned")" -eq 14 ] || die "the frame-mixture proof no longer has fourteen modules"
+  scan=0
+  # shellcheck disable=SC2046
+  grep -nE '(^|[^[:alnum:]_])(sorry|admit|native_decide|unsafe|extern|implemented_by|axiom)([^[:alnum:]_]|$)' \
+    $(cat "$work/scanned") || scan=$?
+  [ "$scan" -eq 1 ] || die "the source scan selected a line or failed (grep status $scan)"
 fi
 
 # The kernel accepts every module again.

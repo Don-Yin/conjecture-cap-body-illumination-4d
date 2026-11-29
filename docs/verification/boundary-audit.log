@@ -1,0 +1,41 @@
+'CapBody.TwoFrames.scalar_budget_any_convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.TwoFrames.large_cap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapBody.TwoFrames.ten_directions_frame_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+CapBody.TwoFrames.scalar_budget_any_convention: no old numerical table or conclusion in the proof closure; project modules [CapBody.SphereAnalysis,
+ CapBody.TwoFrameScalar,
+ CapBody.TwoFrameScalarThresholds,
+ CapBody.TwoFrameSpec]
+CapBody.TwoFrames.large_cap_law: no old numerical table or conclusion in the proof closure; project modules [CapBody.DelsarteNine,
+ CapBody.LargeCap,
+ CapBody.Targets,
+ CapBody.TwoFrameSpec]
+CapBody.TwoFrames.ten_directions_frame_mixture: no old numerical table or conclusion in the proof closure; project modules [CapBody.DelsarteNine,
+ CapBody.DiskProjection,
+ CapBody.DiskRotations,
+ CapBody.LargeCap,
+ CapBody.LargeCapBudget,
+ CapBody.LensFromDisk,
+ CapBody.LensFromDiskGeometry,
+ CapBody.LensIntegral,
+ CapBody.Normalization,
+ CapBody.PolarFromDisk,
+ CapBody.Radii,
+ CapBody.RandomFrame,
+ CapBody.RandomReduction,
+ CapBody.Simplex,
+ CapBody.SphereAnalysis,
+ CapBody.Spikes,
+ CapBody.Surface,
+ CapBody.Targets,
+ CapBody.TwoFrameAssembly,
+ CapBody.TwoFrameGeometry,
+ CapBody.TwoFrameScalar,
+ CapBody.TwoFrameSpec,
+ CapBody.UniformDisk,
+ CapBody.UniformDiskSlices,
+ CapBody.TwoFrameGeometry.Bonferroni,
+ CapBody.TwoFrameGeometry.Frames,
+ CapBody.TwoFrameGeometry.MissBound,
+ CapBody.TwoFrameGeometry.PairLens,
+ CapBody.TwoFrameGeometry.Patch]
+CapBody.ten_of_uniform_rows: detected old numerical route (5 forbidden dependencies)
