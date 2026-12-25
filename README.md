@@ -15,4 +15,4 @@ a grazing ray misses; an inward ray lights the tip and its hatched side.
 
 [Reproduce either route](docs/reproduction.md) · [Axiom report](docs/verification/axioms.log) · [Cite v1.3.0](https://doi.org/10.5281/zenodo.24640829)
 
-**Author:** Don. AI tools assisted with search and verification. [Licenses](LICENSE): Apache-2.0 for Don’s code; CC-BY-4.0 for his original text, GIF and generated tables. [Third-party terms](docs/license-audit.md) are unchanged.
+**Author:** Don Yin. AI tools assisted with search and verification. [Licenses](LICENSE): Apache-2.0 for his code; CC-BY-4.0 for his original text, GIF and generated tables. [Third-party terms](docs/license-audit.md) are unchanged.

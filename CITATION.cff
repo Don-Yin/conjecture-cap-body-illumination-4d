@@ -6,10 +6,11 @@ title: "A complete Lean proof of the ten-direction illumination bound for four-d
 license: Apache-2.0
 message: >-
   Please cite this software and the sources in docs/license-audit.md. Apache-2.0
-  applies to Don's code; CC-BY-4.0 applies to his original text, GIF and independently
+  applies to Don Yin's code; CC-BY-4.0 applies to his original text, GIF and independently
   generated certificate tables and summary. Third-party terms are unchanged. See LICENSE.
 authors:
-  - family-names: Don
+  - family-names: Yin
+    given-names: Don
 abstract: "At most ten directions illuminate every four-dimensional cap body with finitely many tips, without a symmetry assumption. This version adds a second Lean proof of the same bound. It chooses either five simplex directions or eight signed coordinate directions, rotates the chosen frame and adds a light for each missed tip. The expected total is at most 10.99, so some choice uses at most ten lights. The new proof uses neither the first proof's 73-row table nor its conclusion. Both build on the random illumination method of Arman, Kaire and Prymak. Sharpness is not claimed."
 keywords:
   - "Lean 4"
